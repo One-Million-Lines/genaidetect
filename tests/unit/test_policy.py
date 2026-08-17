@@ -61,6 +61,26 @@ def test_verified_provenance_without_ai_claim() -> None:
     assert outcome.decision == Decision.VERIFIED_PROVENANCE
 
 
+def test_verified_provenance_promotes_trusted_signer() -> None:
+    from genaidetect.models import AttributionBasis, ProviderRef
+
+    provider = ProviderRef(
+        id="leica", display_name="Leica", attribution_basis=AttributionBasis.TRUSTED_C2PA_SIGNER
+    )
+    signal = make_signal(
+        evidence_class=EvidenceClass.SIGNED_PROVENANCE,
+        supports=SignalSupports.AUTHENTIC_PROVENANCE,
+        strength=SignalStrength.VERIFIED,
+        detector_id="c2pa",
+        manifest_state="trusted",
+        _provider=provider.model_dump(),
+    )
+    outcome = decide([signal], completed_checks=1, applicable_detectors=1)
+    assert outcome.decision == Decision.VERIFIED_PROVENANCE
+    assert outcome.provider is not None
+    assert outcome.provider.id == "leica"
+
+
 def test_watermark_detected() -> None:
     signals = [
         make_signal(

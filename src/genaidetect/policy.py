@@ -248,7 +248,9 @@ def decide(
                     "classifier indicating synthetic content."
                 ],
             )
-        return finish(Decision.VERIFIED_PROVENANCE, ConfidenceLabel.HIGH)
+        # A trusted signer may still be named (attribution_basis=trusted_c2pa_signer).
+        provider = _provider_from_signal(verified_authentic[0])
+        return finish(Decision.VERIFIED_PROVENANCE, ConfidenceLabel.HIGH, provider)
 
     # 4. Forensic classifier(s) crossing threshold — a secondary signal only.
     if strong_classifier and policy.allow_classifier_only_decision:
