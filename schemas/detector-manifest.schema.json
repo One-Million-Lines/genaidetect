@@ -1,0 +1,260 @@
+{
+  "$defs": {
+    "CalibrationRef": {
+      "additionalProperties": false,
+      "description": "Per-signal calibration metadata (spec 4.4). Never fabricated.",
+      "properties": {
+        "fpr_target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fpr Target"
+        },
+        "operating_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operating Point"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "title": "CalibrationRef",
+      "type": "object"
+    },
+    "EvidenceClass": {
+      "description": "The category of evidence a signal represents (spec 4.1).",
+      "enum": [
+        "signed_provenance",
+        "embedded_watermark",
+        "provider_attestation",
+        "forensic_classifier",
+        "structural_marker"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    },
+    "ExecutionLocation": {
+      "enum": [
+        "local",
+        "remote"
+      ],
+      "title": "ExecutionLocation",
+      "type": "string"
+    },
+    "MinInput": {
+      "additionalProperties": false,
+      "description": "Minimum input a detector needs to produce a meaningful signal.",
+      "properties": {
+        "min_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Bytes"
+        },
+        "min_text_codepoints": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Text Codepoints"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "MinInput",
+      "type": "object"
+    },
+    "Modality": {
+      "description": "Coarse content modality used for detector selection and reporting.",
+      "enum": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "document",
+        "unknown"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "PrivacyPosture": {
+      "description": "Where content goes when a detector runs (spec 5.5, 12.1).",
+      "enum": [
+        "on_device",
+        "hash_only",
+        "content_leaves_deployment"
+      ],
+      "title": "PrivacyPosture",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Self-description a detector must publish (spec 7.3).",
+  "properties": {
+    "calibration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CalibrationRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "config_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Config Schema"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "enabled_by_default": {
+      "default": true,
+      "title": "Enabled By Default",
+      "type": "boolean"
+    },
+    "evidence_class": {
+      "$ref": "#/$defs/EvidenceClass"
+    },
+    "execution": {
+      "$ref": "#/$defs/ExecutionLocation",
+      "default": "local"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "media_types": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Media Types",
+      "type": "array"
+    },
+    "min_input": {
+      "$ref": "#/$defs/MinInput"
+    },
+    "modalities": {
+      "items": {
+        "$ref": "#/$defs/Modality"
+      },
+      "title": "Modalities",
+      "type": "array"
+    },
+    "privacy": {
+      "$ref": "#/$defs/PrivacyPosture",
+      "default": "on_device"
+    },
+    "requires_extra": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requires Extra"
+    },
+    "ruleset_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ruleset Version"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "display_name",
+    "description",
+    "evidence_class",
+    "modalities"
+  ],
+  "title": "DetectorManifest",
+  "type": "object",
+  "x-genaidetect-schema-version": "1.0"
+}

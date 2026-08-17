@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a defect in genaidetect
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! **Do not report security vulnerabilities here** —
+        see SECURITY.md for private reporting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal commands or code. Please redact any sensitive content.
+      placeholder: |
+        1. genaidetect analyze file example.png
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options:
+        - Library
+        - CLI
+        - HTTP API
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: genaidetect version
+      description: Output of `genaidetect version`.
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version & OS
+    validations:
+      required: true
+  - type: textarea
+    id: extras
+    attributes:
+      label: Installed extras
+      description: e.g. c2pa, server, synthid (output of `genaidetect doctor`).

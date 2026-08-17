@@ -1,0 +1,242 @@
+<!--
+  genaidetect marketing website
+  Static one-page landing page for the future hosted Cloud API.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>genaidetect — Evidence-first AI content detection API</title>
+    <meta name="description" content="genaidetect reports verifiable evidence for AI-generated content across provenance, watermarks, attestations, and forensic signals. Join the hosted Cloud API waitlist.">
+    <link rel="canonical" href="https://genaidetect.io/">
+    <meta property="og:title" content="genaidetect — Evidence-first AI content detection API">
+    <meta property="og:description" content="Report what can be demonstrated — never turn missing evidence into proof of human authorship.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://genaidetect.io/">
+    <meta property="og:image" content="https://genaidetect.io/og-image.png">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%230f172a"/><path d="M17 33c0-9 6-16 15-16 7 0 12 4 14 10h-9c-1-2-3-3-5-3-5 0-8 4-8 9s3 8 8 8c4 0 7-2 8-6h-9v-7h17v4c0 10-7 17-16 17s-15-7-15-16z" fill="%232dd4bf"/></svg>'>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="genaidetect home">
+          <span class="brand-mark" aria-hidden="true">g</span>
+          <span>genaidetect</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#api">API</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a class="github-link" href="https://github.com/oml-projects/genaidetect" rel="noopener">Star on GitHub</a>
+          <a class="button button-primary button-small" href="#waitlist">Join the waitlist</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section" id="top">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Evidence-first AI content detection</div>
+            <h1>Detect synthetic content with proof developers can verify.</h1>
+            <p class="hero-subhead">Report what can be demonstrated — never turn missing evidence into proof of human authorship.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#waitlist">Join waitlist</a>
+              <a class="button button-secondary" href="https://github.com/oml-projects/genaidetect" rel="noopener">View on GitHub</a>
+            </div>
+            <p class="trust-line">Open-source · Apache-2.0 · Python 3.11+</p>
+          </div>
+
+          <aside class="report-card" aria-label="Example evidence report">
+            <div class="report-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Evidence report</span>
+              <span class="report-time">JSON</span>
+            </div>
+            <div class="decision-block">
+              <span class="label">Decision</span>
+              <strong>verified_provider_generated</strong>
+            </div>
+            <div class="signal-row">
+              <span class="chip chip-green">C2PA trusted</span>
+              <span class="chip chip-blue">SynthID signal</span>
+              <span class="chip chip-muted">High confidence</span>
+            </div>
+            <dl class="report-metrics">
+              <div><dt>Provider</dt><dd>OpenAI</dd></div>
+              <div><dt>Basis</dt><dd>trusted_c2pa_signer</dd></div>
+              <div><dt>Human proof?</dt><dd>Never inferred</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section problem" aria-labelledby="problem-title">
+        <div class="container two-col">
+          <div>
+            <p class="eyebrow">Why genaidetect</p>
+            <h2 id="problem-title">Fake certainty is not evidence.</h2>
+          </div>
+          <div class="problem-copy">
+            <p>Many AI detectors collapse weak, missing, and incompatible signals into a single “AI percentage.” That can mislead teams into treating absence of evidence as proof of human authorship.</p>
+            <p>genaidetect separates what was verified, what was probabilistic, what conflicted, and what could not be checked — aligned with NIST AI 100-4’s view that provenance, watermarking, and detection are complementary.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Evidence classes, not one opaque score.</h2>
+            <p>Use installed detectors for text, image, audio, video, and documents. Remote provider adapters stay off unless explicitly enabled.</p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card"><span class="icon">✓</span><h3>C2PA validation</h3><p>Validate Content Credentials, trusted signers, manifest state, and digital source type when signed provenance is present.</p></article>
+            <article class="feature-card"><span class="icon">≈</span><h3>Provider watermarks</h3><p>Run compatible watermark detectors such as Google SynthID Text without pretending every modality has universal coverage.</p></article>
+            <article class="feature-card"><span class="icon">↗</span><h3>Provider attestations</h3><p>Integrate provider-backed checks such as OpenAI Verify where available, preserving attribution basis in the report.</p></article>
+            <article class="feature-card"><span class="icon">⌁</span><h3>Forensic signals</h3><p>Optionally include structural and forensic classifiers as probabilistic signals with confidence labels and limitations.</p></article>
+            <article class="feature-card"><span class="icon">◌</span><h3>Privacy-first</h3><p>Analyze locally by default. Uploaded content is never retained or logged, and self-hosting remains available through the open-source engine.</p></article>
+            <article class="feature-card"><span class="icon">{ }</span><h3>Developer API</h3><p>A simple REST API, OpenAPI 3.1 schema, and SDK-friendly responses designed for production workflows.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section steps-section" id="how-it-works" aria-labelledby="steps-title">
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">How it works</p>
+            <h2 id="steps-title">From input to structured report in three steps.</h2>
+          </div>
+          <div class="steps">
+            <article><span>01</span><h3>Send text or a file</h3><p>Call <code>/v1/analyze/text</code> or upload documents, images, audio, and video via <code>/v1/analyze/file</code>.</p></article>
+            <article><span>02</span><h3>Run compatible detectors</h3><p>The engine evaluates available provenance, watermark, attestation, structural, and forensic detectors.</p></article>
+            <article><span>03</span><h3>Receive evidence</h3><p>Get a decision, signals, provider metadata, confidence label, and explicit limitations.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section api-section" id="api" aria-labelledby="api-title">
+        <div class="container api-grid">
+          <div>
+            <p class="eyebrow">API preview</p>
+            <h2 id="api-title">Built for automation, review queues, and trust workflows.</h2>
+            <p>Use the hosted Cloud API for managed provider adapters, higher limits, no infrastructure to run, and an SLA. The open-source Python engine remains free.</p>
+            <div class="decision-list" aria-label="Possible decisions">
+              <span>verified_provider_generated</span><span>watermark_detected</span><span>likely_synthetic</span><span>verified_provenance</span><span>invalid_provenance</span><span>conflicting_signals</span><span>no_supported_signal</span><span>inconclusive</span>
+            </div>
+          </div>
+          <div class="code-stack">
+            <figure class="code-card">
+              <figcaption>REST</figcaption>
+              <pre><code><span class="code-comment"># POST /v1/analyze/file is available for uploads</span>
+curl -X POST https://api.genaidetect.io/v1/analyze/text \
+  -H <span class="code-string">"Authorization: Bearer $GENAIDETECT_API_KEY"</span> \
+  -H <span class="code-string">"Content-Type: application/json"</span> \
+  -d <span class="code-string">'{"text":"Content to inspect"}'</span>
+
+{
+  <span class="code-key">"schema_version"</span>: <span class="code-string">"1.0"</span>,
+  <span class="code-key">"decision"</span>: <span class="code-string">"verified_provider_generated"</span>,
+  <span class="code-key">"confidence_label"</span>: <span class="code-string">"high"</span>,
+  <span class="code-key">"provider"</span>: {<span class="code-key">"id"</span>: <span class="code-string">"openai"</span>, <span class="code-key">"display_name"</span>: <span class="code-string">"OpenAI"</span>, <span class="code-key">"attribution_basis"</span>: <span class="code-string">"trusted_c2pa_signer"</span>},
+  <span class="code-key">"signals"</span>: [{
+    <span class="code-key">"evidence_class"</span>: <span class="code-string">"signed_provenance"</span>,
+    <span class="code-key">"detector"</span>: {<span class="code-key">"id"</span>: <span class="code-string">"c2pa"</span>},
+    <span class="code-key">"status"</span>: <span class="code-string">"detected"</span>,
+    <span class="code-key">"strength"</span>: <span class="code-string">"verified"</span>,
+    <span class="code-key">"details"</span>: {<span class="code-key">"manifest_state"</span>: <span class="code-string">"trusted"</span>, <span class="code-key">"digital_source_type"</span>: <span class="code-string">"trainedAlgorithmicMedia"</span>}
+  }],
+  <span class="code-key">"limitations"</span>: [<span class="code-string">"This result does not establish factual accuracy, ownership, intent, or authorship identity."</span>]
+}</code></pre>
+            </figure>
+            <figure class="code-card small-code">
+              <figcaption>Python engine</figcaption>
+              <pre><code><span class="code-keyword">import</span> genaidetect
+result = genaidetect.analyze_text(<span class="code-string">"Content to inspect"</span>)
+print(result.decision)  <span class="code-comment"># e.g. no_supported_signal</span></code></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing" aria-labelledby="pricing-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Pricing</p>
+            <h2 id="pricing-title">Free core. Paid managed cloud.</h2>
+            <p>Self-host the Apache-2.0 engine for $0, or join the waitlist for the future usage-based Cloud API.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="price-card"><h3>Free / Open Source</h3><p class="price">$0</p><p>Run the Python engine yourself.</p><ul><li>Apache-2.0 core</li><li>Local analysis by default</li><li>Community GitHub support</li></ul><a class="button button-secondary" href="https://github.com/oml-projects/genaidetect" rel="noopener">View GitHub</a></article>
+            <article class="price-card popular"><div class="popular-badge">Most popular</div><h3>Developer</h3><p class="price">from $X/mo</p><p>Hosted API with usage-based pricing.</p><ul><li>Managed provider adapters</li><li>Higher limits</li><li>No infra to run</li><li>OpenAPI 3.1 + SDKs</li></ul><a class="button button-primary" href="#waitlist">Join waitlist</a></article>
+            <article class="price-card"><h3>Business</h3><p class="price">Contact us</p><p>Production support for teams.</p><ul><li>Higher limits</li><li>SLA</li><li>Private provider adapters</li><li>Deployment guidance</li></ul><a class="button button-secondary" href="#waitlist">Talk to us</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section waitlist-section" id="waitlist" aria-labelledby="waitlist-title">
+        <div class="container waitlist-card">
+          <div>
+            <p class="eyebrow">Cloud API waitlist</p>
+            <h2 id="waitlist-title">Be first to build on evidence-first detection.</h2>
+            <p>No spam. We'll email you when the API is live.</p>
+          </div>
+          <form class="waitlist-form" id="waitlist-form" novalidate>
+            <label for="email">Work email</label>
+            <div class="form-row">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="form-message">
+              <button class="button button-primary" type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Questions developers ask.</h2>
+          </div>
+          <div class="faq-list">
+            <details><summary>Can it prove content is human-written?</summary><p>No. genaidetect deliberately has no “human generated” decision. Missing supported signals are not proof of human authorship.</p></details>
+            <details><summary>What formats are supported?</summary><p>Text, image, audio, video, and documents through installed detectors. Coverage depends on modality, providers, and enabled adapters.</p></details>
+            <details><summary>Is it accurate?</summary><p>It is evidence-based: verified provenance and provider signals are separated from probabilistic forensic classifiers, and each report includes limitations.</p></details>
+            <details><summary>Is my content stored?</summary><p>No. genaidetect analyzes locally by default and never retains or logs uploaded content. Remote provider adapters are off unless explicitly enabled.</p></details>
+            <details><summary>Is it open source?</summary><p>Yes. The core Python engine is open source under Apache-2.0. The paid offering is the future managed Cloud API.</p></details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">g</span><span>genaidetect</span></a>
+          <p>© 2026 genaidetect</p>
+        </div>
+        <nav aria-label="Footer links">
+          <a href="https://github.com/oml-projects/genaidetect" rel="noopener">GitHub</a>
+          <a href="https://github.com/oml-projects/genaidetect#readme" rel="noopener">Docs</a>
+          <a href="#waitlist">Privacy</a>
+          <a href="https://github.com/oml-projects/genaidetect/blob/main/LICENSE" rel="noopener">License Apache-2.0</a>
+        </nav>
+      </div>
+      <div class="container disclaimer">genaidetect reports verifiable evidence and probabilistic signals. It does not determine authorship identity, guilt, or that content is human-created.</div>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

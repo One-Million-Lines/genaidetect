@@ -1,0 +1,568 @@
+{
+  "$defs": {
+    "AttributionBasis": {
+      "description": "The only permitted grounds for naming a provider (spec 19.3).",
+      "enum": [
+        "trusted_c2pa_signer",
+        "provider_watermark",
+        "provider_attestation"
+      ],
+      "title": "AttributionBasis",
+      "type": "string"
+    },
+    "CalibrationRef": {
+      "additionalProperties": false,
+      "description": "Per-signal calibration metadata (spec 4.4). Never fabricated.",
+      "properties": {
+        "fpr_target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fpr Target"
+        },
+        "operating_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operating Point"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "title": "CalibrationRef",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "description": "Record of a detector that ran, was skipped, timed out or errored.\n\nDetector failures live here \u2014 they are not automatically HTTP errors\n(spec 6.2). Every detector selected for an input yields exactly one check.",
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "detector_id": {
+          "title": "Detector Id",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "$ref": "#/$defs/CheckStatus"
+        },
+        "timing_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timing Ms"
+        }
+      },
+      "required": [
+        "detector_id",
+        "status"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "CheckStatus": {
+      "enum": [
+        "completed",
+        "skipped",
+        "error",
+        "timeout",
+        "not_applicable"
+      ],
+      "title": "CheckStatus",
+      "type": "string"
+    },
+    "ConfidenceLabel": {
+      "description": "Policy-derived label. Deliberately not a fabricated percentage (spec 4.4).",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "not_applicable"
+      ],
+      "title": "ConfidenceLabel",
+      "type": "string"
+    },
+    "Decision": {
+      "description": "Top-level decision vocabulary (spec 4.2). Note: no ``human_generated``.",
+      "enum": [
+        "verified_provider_generated",
+        "watermark_detected",
+        "likely_synthetic",
+        "verified_provenance",
+        "invalid_provenance",
+        "conflicting_signals",
+        "no_supported_signal",
+        "inconclusive"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "DetectorRef": {
+      "additionalProperties": false,
+      "description": "Identity and versions of the detector that produced a signal/check.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "ruleset_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleset Version"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "DetectorRef",
+      "type": "object"
+    },
+    "EvidenceClass": {
+      "description": "The category of evidence a signal represents (spec 4.1).",
+      "enum": [
+        "signed_provenance",
+        "embedded_watermark",
+        "provider_attestation",
+        "forensic_classifier",
+        "structural_marker"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    },
+    "InputDescriptor": {
+      "additionalProperties": false,
+      "description": "Non-sensitive description of the analyzed input.",
+      "properties": {
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "media_type_basis": {
+          "default": "bytes",
+          "title": "Media Type Basis",
+          "type": "string"
+        },
+        "modality": {
+          "$ref": "#/$defs/Modality"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "text_statistics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStatistics"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "media_type",
+        "modality",
+        "size_bytes",
+        "sha256"
+      ],
+      "title": "InputDescriptor",
+      "type": "object"
+    },
+    "Modality": {
+      "description": "Coarse content modality used for detector selection and reporting.",
+      "enum": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "document",
+        "unknown"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "ProviderRef": {
+      "additionalProperties": false,
+      "description": "A named provider plus the trusted basis for the attribution.",
+      "properties": {
+        "attribution_basis": {
+          "$ref": "#/$defs/AttributionBasis"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "display_name",
+        "attribution_basis"
+      ],
+      "title": "ProviderRef",
+      "type": "object"
+    },
+    "Signal": {
+      "additionalProperties": false,
+      "description": "A single, self-describing piece of evidence.",
+      "properties": {
+        "calibration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalibrationRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        },
+        "detector": {
+          "$ref": "#/$defs/DetectorRef"
+        },
+        "evidence_class": {
+          "$ref": "#/$defs/EvidenceClass"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "min_input": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Input"
+        },
+        "normalized_confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Confidence"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "status": {
+          "$ref": "#/$defs/SignalStatus"
+        },
+        "strength": {
+          "$ref": "#/$defs/SignalStrength"
+        },
+        "supports": {
+          "$ref": "#/$defs/SignalSupports"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "evidence_class",
+        "supports",
+        "detector",
+        "status",
+        "strength"
+      ],
+      "title": "Signal",
+      "type": "object"
+    },
+    "SignalStatus": {
+      "enum": [
+        "detected",
+        "not_detected",
+        "inconclusive",
+        "error"
+      ],
+      "title": "SignalStatus",
+      "type": "string"
+    },
+    "SignalStrength": {
+      "description": "How much weight a signal carries. ``verified`` is cryptographic proof.",
+      "enum": [
+        "verified",
+        "strong",
+        "moderate",
+        "weak",
+        "informational"
+      ],
+      "title": "SignalStrength",
+      "type": "string"
+    },
+    "SignalSupports": {
+      "description": "What conclusion a signal, if trusted, would support.",
+      "enum": [
+        "synthetic_generation",
+        "ai_processing",
+        "authentic_provenance",
+        "tampering",
+        "none"
+      ],
+      "title": "SignalSupports",
+      "type": "string"
+    },
+    "TextStatistics": {
+      "additionalProperties": false,
+      "description": "Descriptive statistics for text inputs (spec 6.1).",
+      "properties": {
+        "byte_length": {
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "codepoint_count": {
+          "title": "Codepoint Count",
+          "type": "integer"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "normalization_performed": {
+          "default": false,
+          "title": "Normalization Performed",
+          "type": "boolean"
+        },
+        "token_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Token Counts",
+          "type": "object"
+        },
+        "too_short_for": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Too Short For",
+          "type": "array"
+        },
+        "whitespace_normalized_length": {
+          "title": "Whitespace Normalized Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "codepoint_count",
+        "byte_length",
+        "whitespace_normalized_length"
+      ],
+      "title": "TextStatistics",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The canonical, serializable analysis result (spec section 6).",
+  "properties": {
+    "analysis_id": {
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "confidence_label": {
+      "$ref": "#/$defs/ConfidenceLabel"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "input": {
+      "$ref": "#/$defs/InputDescriptor"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "provider": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProviderRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signals": {
+      "items": {
+        "$ref": "#/$defs/Signal"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "timing_ms": {
+      "default": 0,
+      "title": "Timing Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "input",
+    "decision",
+    "confidence_label"
+  ],
+  "title": "AnalysisResult",
+  "type": "object",
+  "x-genaidetect-schema-version": "1.0"
+}

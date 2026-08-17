@@ -1,0 +1,42 @@
+# Example genaidetect configuration.
+# Copy to config.yaml and edit, then run:  genaidetect serve --config config.yaml
+# Priority: CLI flags > environment (GENAIDETECT_*) > this file > safe defaults.
+# Secrets are NEVER inlined here — use references (env var names / file paths).
+
+server:
+  bind: 127.0.0.1            # bind 0.0.0.0 only behind a trusted gateway
+  port: 8080
+  max_upload_bytes: 104857600   # 100 MiB
+  request_timeout_seconds: 30
+  retain_results: false          # keep the service stateless by default
+  require_api_key: false         # set true for internet-facing deployments
+
+analysis:
+  default_policy: default        # or "strict"
+  remote_adapters_enabled: false # provider adapters stay off unless enabled here
+  raw_manifest_in_results: false
+  per_detector_timeout_s: 15
+  max_text_codepoints: 2000000
+
+c2pa:
+  verify_trust: true
+  trust_list: official
+  fetch_remote_manifests: false  # off by default (SSRF / privacy)
+
+logging:
+  level: INFO
+  log_hashes: false              # content hashes can be sensitive identifiers
+  json_format: true
+
+detectors:
+  # allowlist: [c2pa, structural_text]   # hardened deployments only
+  disabled: []
+  synthid_configurations:
+    # Customer-controlled SynthID Text. The key is a REFERENCE, not a value.
+    # - key_id: prod-2026
+    #   key_ref: env:GENAIDETECT_SYNTHID_KEY   # or file:/run/secrets/wm.key
+    #   tokenizer: google/gemma-2b
+    #   ngram_len: 5
+    #   threshold: 0.5
+    #   detector_type: weighted_mean
+    []

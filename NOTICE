@@ -1,0 +1,35 @@
+genaidetect
+Copyright 2026 genaidetect contributors
+
+This product includes software developed at the genaidetect open-source project.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. You may obtain a copy of the
+License in the accompanying LICENSE file or at
+http://www.apache.org/licenses/LICENSE-2.0.
+
+--------------------------------------------------------------------------------
+Third-party components and attribution
+--------------------------------------------------------------------------------
+
+genaidetect integrates with, and where installed builds upon, the following
+projects. Each remains under its own license; installing an optional extra pulls
+in the corresponding dependency and its transitive dependencies.
+
+* C2PA / Content Credentials — the Coalition for Content Provenance and
+  Authenticity open standard, and the Content Authenticity Initiative (CAI)
+  `c2pa-python` binding backed by `c2pa-rs`.
+  https://c2pa.org  https://github.com/contentauth/c2pa-python
+
+* SynthID Text — Google DeepMind reference implementation and the Hugging Face
+  Transformers watermarking integration used for customer-controlled detection.
+  https://github.com/google-deepmind/synthid-text
+
+* Provider verification services (OpenAI Verify, Google AI Content Detection,
+  Anthropic) are accessed as optional, disabled-by-default remote adapters. Their
+  trademarks and services belong to their respective owners. genaidetect does not
+  automate or scrape their consumer verification web pages.
+
+No provider endorsement is implied. genaidetect asserts a provider identity only
+from trusted, cryptographically validated mappings — never from free-form
+metadata strings.

@@ -1,0 +1,57 @@
+name: Detector / provider capability request
+description: Propose a new detector, provider adapter, or a change to the capability registry
+labels: ["detector", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this to propose a new detector/adapter or to report that a provider
+        published a new detection interface (which the capability registry should
+        track). See docs/detector-authoring.md.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider / modality
+      description: e.g. "OpenAI image", "Google SynthID audio", "generic image classifier".
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_class
+    attributes:
+      label: Evidence class
+      options:
+        - signed_provenance
+        - provider_attestation
+        - embedded_watermark
+        - forensic_classifier
+        - structural_marker
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official documentation URL
+      description: Link to the provider's supported detector/API docs.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Detection method & availability
+      description: How does detection work, and is a programmatic interface public/private/announced?
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations
+      description: Robustness, languages, false-positive behavior, data egress, etc.
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Honesty checklist
+      options:
+        - label: This does not require claiming human authorship.
+          required: true
+        - label: A forensic/structural detector will not emit verified_provider_generated or watermark_detected.
+          required: true
